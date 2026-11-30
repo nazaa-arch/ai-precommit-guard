@@ -1,0 +1,1 @@
+"""ai-precommit-guard package."""

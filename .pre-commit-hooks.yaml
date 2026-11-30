@@ -1,0 +1,6 @@
+- id: ai-precommit-guard
+  name: AI Pre-Commit Security & Secret Guard
+  description: Scan staged files for leaked secrets and common AI-generated code vulnerabilities.
+  entry: python -m guard.cli scan
+  language: python
+  pass_filenames: true
