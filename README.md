@@ -1,5 +1,7 @@
 # ai-precommit-guard
 
+[![CI](https://github.com/nazaa-arch/ai-precommit-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/ai-precommit-guard/actions/workflows/ci.yml) ![Update](https://img.shields.io/badge/label-update%20%7C%202026--12--19-2ea44f) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 CLI ringan tanpa dependensi eksternal untuk **pre-commit** dan **CI/CD** yang mendeteksi kebocoran *secret*, token API, serta pola celah keamanan umum yang sering muncul pada *AI-generated code*.
 
 ## Fitur Utama
