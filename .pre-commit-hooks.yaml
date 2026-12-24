@@ -1,6 +1,16 @@
 - id: ai-precommit-guard
   name: AI Pre-Commit Security & Secret Guard
-  description: Scan staged files for leaked secrets and common AI-generated code vulnerabilities.
-  entry: python -m guard.cli scan
+  description: Scan staged files for .env/key leaks, high-entropy secrets, oversized blobs, and unsafe AI-generated code.
+  entry: ai-precommit-guard scan
   language: python
   pass_filenames: true
+  stages: [pre-commit]
+
+- id: ai-precommit-guard-staged
+  name: AI Pre-Commit Staged Diff Guard
+  description: Inspect git diff --cached in milliseconds for newly staged secrets, blocked files, and unsafe code.
+  entry: ai-precommit-guard scan --staged
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

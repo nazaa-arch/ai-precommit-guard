@@ -1,4 +1,5 @@
 import unittest
+
 from guard.scanner import scan_text
 
 

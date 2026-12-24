@@ -2,6 +2,23 @@
 
 All notable changes to **ai-precommit-guard** are documented in this file.
 
+## [0.2.0] - 2026-12-24 (`update`)
+
+### Added
+- **Sub-Second Git Staged-Diff Scanner (`--staged`)**:
+  - Inspects `git diff --cached` added lines with exact `file:line` reporting in milliseconds.
+  - Blocks sensitive files before commit: `.env`, `.env.*` (while allowing `.env.example` / `.env.sample` / `.env.template`), `*.pem`, `*.key`, `id_rsa`, `credentials.json`, and service-account JSONs.
+  - Large binary / file size guard (`--max-file-kb`, default `512` KB) to prevent repository bloat.
+- **Expanded Secret, Entropy & AI-Code Rules**:
+  - Added Telegram Bot tokens, WhatsApp/Meta Cloud API Bearer tokens, DB URIs, Shannon entropy scoring (`SECRET_HIGH_ENTROPY`), `pickle.loads`, `rm -rf /`, and hardcoded password literals with automatic secret redaction.
+  - Actionable remediation messages pointing to safe `.env.example` and environment variable workflows.
+- **Native Hook Installer & Pre-Commit Framework Support**:
+  - New `ai-precommit-guard install-hook` subcommand to install `.git/hooks/pre-commit` safely (with `--force`, `--fail-on`, `--max-file-kb`).
+  - Updated `.pre-commit-hooks.yaml` with `ai-precommit-guard` and `ai-precommit-guard-staged` hooks.
+  - `.ai-precommit-ignore` glob allowlist + inline `# guard:ignore` / `# sentinel-ignore` / `# nosec` directives.
+- **Packaging, Pytest & Ruff CI**:
+  - Added `pyproject.toml` (`ai-precommit-guard` console script), comprehensive `pytest` suite (`tests/test_staged_and_cli.py`), and `ruff check` in GitHub Actions CI.
+
 ## [0.1.1] - 2026-12-19 (`update`)
 
 ### Added
