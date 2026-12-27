@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-precommit-guard"
-version = "0.2.0"
+version = "1.0.0"
 description = "Sub-second git staged-diff pre-commit guard blocking .env/secret leaks, large binaries, and unsafe AI-generated code."
 readme = "README.md"
 requires-python = ">=3.11"
